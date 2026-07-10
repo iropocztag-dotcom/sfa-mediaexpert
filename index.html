@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>SFA Media Expert - Merchandiser</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Proste style zapobiegające zaznaczaniu tekstu przy klikaniu na telefonie */
+        body { -webkit-tap-highlight-color: transparent; user-select: none; }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800 font-sans antialiased">
+
+    <header class="bg-yellow-400 text-black p-4 shadow-md sticky top-0 z-50">
+        <div class="flex justify-between items-center">
+            <h1 class="text-xl font-bold">Moje Wizyty</h1>
+            <span class="text-sm font-semibold bg-black text-yellow-400 py-1 px-2 rounded">W terenie</span>
+        </div>
+        <p class="text-sm mt-1">Zalogowany jako: Tomek (Merchandiser)</p>
+    </header>
+
+    <main class="p-4 pb-24">
+        <div class="mb-4 flex justify-between items-end">
+            <h2 class="text-lg font-bold text-gray-700">Plan na dzisiaj</h2>
+            <span class="text-sm text-gray-500" id="current-date"></span>
+        </div>
+
+        <div class="space-y-4" id="store-list">
+            
+            <div class="bg-white p-4 rounded-xl shadow-sm border border-gray-200">
+                <div class="flex justify-between items-start mb-2">
+                    <div>
+                        <span class="text-xs font-bold text-gray-400 uppercase">S236</span>
+                        <h3 class="text-lg font-bold text-gray-800 leading-tight">Aleksandrów Kujawski</h3>
+                        <p class="text-sm text-gray-500">ul. Juliusza Słowackiego 28</p>
+                    </div>
+                    <span class="bg-gray-100 text-gray-600 text-xs px-2 py-1 rounded-full font-semibold">Do zrobienia</span>
+                </div>
+                
+                <div class="mt-4 flex gap-2">
+                    <a href="https://www.google.com/maps/dir/?api=1&destination=Juliusza+Słowackiego+28,+Aleksandrów+Kujawski" target="_blank" class="flex-1 bg-gray-100 text-center text-gray-700 py-3 rounded-lg font-semibold hover:bg-gray-200 transition">
+                        📍 Nawiguj
+                    </a>
+                    <button onclick="startVisit('S236')" class="flex-1 bg-green-500 text-white py-3 rounded-lg font-semibold hover:bg-green-600 transition shadow-sm">
+                        ▶ Rozpocznij
+                    </button>
+                </div>
+            </div>
+
+            <div class="bg-white p-4 rounded-xl shadow-sm border border-gray-200">
+                <div class="flex justify-between items-start mb-2">
+                    <div>
+                        <span class="text-xs font-bold text-gray-400 uppercase">S571</span>
+                        <h3 class="text-lg font-bold text-gray-800 leading-tight">Andrychów 2</h3>
+                        <p class="text-sm text-gray-500">ul. Biała Droga 2</p>
+                    </div>
+                    <span class="bg-gray-100 text-gray-600 text-xs px-2 py-1 rounded-full font-semibold">Do zrobienia</span>
+                </div>
+                
+                <div class="mt-4 flex gap-2">
+                    <a href="https://www.google.com/maps/dir/?api=1&destination=Biała+Droga+2,+Andrychów" target="_blank" class="flex-1 bg-gray-100 text-center text-gray-700 py-3 rounded-lg font-semibold hover:bg-gray-200 transition">
+                        📍 Nawiguj
+                    </a>
+                    <button onclick="startVisit('S571')" class="flex-1 bg-green-500 text-white py-3 rounded-lg font-semibold hover:bg-green-600 transition shadow-sm">
+                        ▶ Rozpocznij
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        // Ustawienie dzisiejszej daty na ekranie
+        const dateOptions = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+        document.getElementById('current-date').innerText = new Date().toLocaleDateString('pl-PL', dateOptions);
+
+        // Funkcja symulująca kliknięcie rozpoczęcia wizyty i pobranie GPS
+        function startVisit(storeCode) {
+            alert("Pobieranie lokalizacji GPS...");
+            
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(
+                    (position) => {
+                        const lat = position.coords.latitude;
+                        const lng = position.coords.longitude;
+                        alert(`Wizyta w sklepie ${storeCode} rozpoczęta!\nTwój GPS: ${lat.toFixed(4)}, ${lng.toFixed(4)}\n\nW następnym kroku dodamy tu moduł aparatu.`);
+                    },
+                    (error) => {
+                        alert("Nie udało się pobrać lokalizacji. Upewnij się, że masz włączony GPS w telefonie.");
+                    }
+                );
+            } else {
+                alert("Twoja przeglądarka nie obsługuje geolokalizacji.");
+            }
+        }
+    </script>
+</body>
+</html>
